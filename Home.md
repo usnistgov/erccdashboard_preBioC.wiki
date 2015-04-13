@@ -1,6 +1,7 @@
 # Welcome to the erccdashboard wiki!
 
-Sarah Munro
+The erccdashboard package is maintained by Sarah Munro.
+For more details see the Bioconductor page: http://www.bioconductor.org/packages/release/bioc/html/erccdashboard.html
 
 ## About
 
@@ -8,43 +9,48 @@ Use the erccdashboard for analysis of ERCC spike-in controls in differential gen
 
 Munro, S. A. et al. Assessing technical performance in differential gene expression experiments with external spike-in RNA control ratio mixtures. Nat. Commun. 5:5125 doi: 10.1038/ncomms6125 (2014).
 
-## Installation
+## Installation in R
 
-To install this GitHub development version:
+### To install this GitHub development version:
 
 Get Bioconductor package dependencies
 
-source("http://bioconductor.org/biocLite.R")
+    source("http://bioconductor.org/biocLite.R")
 
-biocLite(c("edgeR","limma","qvalue"))
+    biocLite(c("edgeR","limma","qvalue"))
 Use the devtools command to install erccdashboard from github
 
-install_github("usnistgov/erccdashboard")
-To install the release version from Bioconductor:
+    install_github("usnistgov/erccdashboard")
+
+### To install the release version from Bioconductor:
 
 Run these Bioconductor installation commands (all Bioconductor and CRAN dependencies will be automatically installed)
 
-source("http://bioconductor.org/biocLite.R")
+    source("http://bioconductor.org/biocLite.R")
 
-biocLite("erccdashboard")
-Quick Start
+    biocLite("erccdashboard")
+
+## Quick Start
 
 Load the erccdashboard package
 
-library("erccdashboard")
+    library("erccdashboard")
+
 Load the example data
 
-data(SEQC.Example)
+    data(SEQC.Example)
+
 Run the dashboard demo on rat toxicogenomics data:
 
-exDat <- runDashboard(datType="count", isNorm=FALSE,
-                       exTable=MET.CTL.countDat,
-                       filenameRoot="RatTox", sample1Name="MET",
-                       sample2Name="CTL", erccmix="RatioPair",
-                       erccdilution=1/100, spikeVol=1,
-                       totalRNAmass=0.500, choseFDR=0.1)
-Review the results of the analysis in the RatTox.MET.CTL.RData and RatTox.MET.CTL.pdf file of the main diagnostic plots
+    exDat <- runDashboard(datType="count", isNorm=FALSE,
+                          exTable=MET.CTL.countDat,
+                          filenameRoot="RatTox", sample1Name="MET",
+                          sample2Name="CTL", erccmix="RatioPair",
+                          erccdilution=1/100, spikeVol=1,
+                          totalRNAmass=0.500, choseFDR=0.1)
+
+Review the results of the analysis in the RatTox.MET.CTL.RData and RatTox.MET.CTL.pdf file of the main diagnostic plots.
 
 Analysis of additional example data sets is described in the package vignette. Open the vignette pdf file with the command:
 
-vignette("erccdashboard")
+    vignette("erccdashboard")
